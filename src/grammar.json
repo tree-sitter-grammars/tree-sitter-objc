@@ -13647,12 +13647,25 @@
           "value": "preproc_if"
         },
         {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "preproc_ifdef_in_interface_declaration"
+          },
+          "named": true,
+          "value": "preproc_ifdef"
+        },
+        {
           "type": "SYMBOL",
           "name": "preproc_def"
         },
         {
           "type": "SYMBOL",
-          "name": "preproc_ifdef"
+          "name": "preproc_function_def"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "preproc_include"
         },
         {
           "type": "SYMBOL",
@@ -13755,6 +13768,10 @@
           },
           {
             "type": "SYMBOL",
+            "name": "preproc_include"
+          },
+          {
+            "type": "SYMBOL",
             "name": "macro_type_specifier"
           },
           {
@@ -13771,8 +13788,13 @@
             "value": "preproc_if"
           },
           {
-            "type": "SYMBOL",
-            "name": "preproc_ifdef"
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "preproc_ifdef_in_implementation_definition"
+            },
+            "named": true,
+            "value": "preproc_ifdef"
           },
           {
             "type": "SYMBOL",

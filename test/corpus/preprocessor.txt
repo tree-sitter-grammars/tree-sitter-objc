@@ -1,0 +1,155 @@
+================================================================================
+Preprocessor ifdef around a property in an interface
+================================================================================
+
+@interface User : NSObject
+
+@property (readonly, nonatomic, assign) NSUInteger userID;
+#ifdef __MAC_OS_X_VERSION_MIN_REQUIRED
+@property (nonatomic, strong) NSImage *profileImage;
+#endif
+
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface
+    (identifier)
+    (identifier)
+    (property_declaration
+      (property_attributes_declaration
+        (property_attribute
+          (identifier))
+        (property_attribute
+          (identifier))
+        (property_attribute
+          (identifier)))
+      (struct_declaration
+        (type_identifier)
+        (struct_declarator
+          (identifier))))
+    (preproc_ifdef
+      (identifier)
+      (property_declaration
+        (property_attributes_declaration
+          (property_attribute
+            (identifier))
+          (property_attribute
+            (identifier)))
+        (struct_declaration
+          (type_identifier)
+          (struct_declarator
+            (pointer_declarator
+              (identifier))))))))
+
+================================================================================
+Preprocessor ifdef around a method definition in an implementation
+================================================================================
+
+@implementation Foo
+
+#ifdef FOO
+- (void)bar {
+}
+#endif
+
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (preproc_ifdef
+        (identifier)
+        (implementation_definition
+          (method_definition
+            (method_type
+              (type_name
+                (primitive_type)))
+            (identifier)
+            (compound_statement)))))))
+
+================================================================================
+Preprocessor ifdef around a method declaration in a protocol
+================================================================================
+
+@protocol Bar
+
+#ifdef BAR
+- (void)baz;
+#endif
+
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (protocol_declaration
+    (identifier)
+    (preproc_ifdef
+      (identifier)
+      (method_declaration
+        (method_type
+          (type_name
+            (primitive_type)))
+        (identifier)))))
+
+================================================================================
+Preprocessor directives inside ifdef in an interface and implementation
+================================================================================
+
+@interface Foo : NSObject
+#ifdef FOO
+#include "inc.h"
+#import <Mod/Mod.h>
+#define VALUE(x) (x)
+#endif
+@end
+
+@implementation Foo
+#ifdef FOO
+#include "inc.h"
+#import <Mod/Mod.h>
+#define VALUE(x) (x)
+#endif
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface
+    (identifier)
+    superclass: (identifier)
+    (preproc_ifdef
+      name: (identifier)
+      (preproc_include
+        path: (string_literal
+          (string_content)))
+      (preproc_include
+        path: (system_lib_string))
+      (preproc_function_def
+        name: (identifier)
+        parameters: (preproc_params
+          (identifier))
+        value: (preproc_arg))))
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (preproc_ifdef
+        name: (identifier)
+        (implementation_definition
+          (preproc_include
+            path: (string_literal
+              (string_content))))
+        (implementation_definition
+          (preproc_include
+            path: (system_lib_string)))
+        (implementation_definition
+          (preproc_function_def
+            name: (identifier)
+            parameters: (preproc_params
+              (identifier))
+            value: (preproc_arg)))))))

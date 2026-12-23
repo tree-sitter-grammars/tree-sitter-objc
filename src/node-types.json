@@ -34,6 +34,10 @@
         "named": true
       },
       {
+        "type": "attributed_declarator",
+        "named": true
+      },
+      {
         "type": "block_pointer_declarator",
         "named": true
       },
@@ -1001,6 +1005,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "_declarator",
+          "named": true
+        },
         {
           "type": "_field_declarator",
           "named": true

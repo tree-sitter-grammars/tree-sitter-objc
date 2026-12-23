@@ -3829,6 +3829,10 @@
         "members": [
           {
             "type": "SYMBOL",
+            "name": "attributed_declarator"
+          },
+          {
+            "type": "SYMBOL",
             "name": "pointer_declarator"
           },
           {
@@ -16305,6 +16309,10 @@
       "_declarator",
       "type_specifier",
       "generic_specifier"
+    ],
+    [
+      "_declaration_modifiers",
+      "attributed_declarator"
     ],
     [
       "_declarator",

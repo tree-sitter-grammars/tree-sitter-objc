@@ -25,6 +25,7 @@ module.exports = grammar(C, {
     [$.enum_specifier],
     [$.expression, $.generic_specifier],
     [$._declarator, $.type_specifier, $.generic_specifier],
+    [$._declaration_modifiers, $.attributed_declarator],
     [$._declarator, $.type_specifier, $.sized_type_specifier],
     [$.attribute, $.expression],
     [$.parameterized_arguments],
@@ -248,7 +249,7 @@ module.exports = grammar(C, {
     platform: _ => choice('ios', 'tvos', 'macos', 'macosx', 'watchos'),
 
     _declarator: ($, original) => prec.right(choice(
-      ...original.members.filter(member => member.name !== 'attributed_declarator'),
+      ...original.members,
       $.block_pointer_declarator,
     )),
 

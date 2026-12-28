@@ -2,6 +2,7 @@
   "name": "tree-sitter-objc",
   "version": "3.0.2",
   "description": "Objective-C grammar for tree-sitter",
+  "type": "module",
   "repository": "https://github.com/tree-sitter-grammars/tree-sitter-objc",
   "license": "MIT",
   "author": {
@@ -36,15 +37,19 @@
     "eslint": "^9.17.0",
     "eslint-config-treesitter": "^1.0.2",
     "prebuildify": "^6.0.1",
-    "tree-sitter-cli": "^0.24.5"
+    "tree-sitter": "^0.25.0",
+    "tree-sitter-cli": "^0.27.3"
   },
   "peerDependencies": {
-    "tree-sitter": "^0.22.1"
+    "tree-sitter": "^0.25.0"
   },
   "peerDependenciesMeta": {
     "tree-sitter": {
       "optional": true
     }
+  },
+  "overrides": {
+    "tree-sitter": "^0.25.0"
   },
   "scripts": {
     "install": "node-gyp-build",

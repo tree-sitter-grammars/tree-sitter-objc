@@ -3,19 +3,9 @@ name: CI
 on:
   push:
     branches: [master]
-    paths:
-      - grammar.js
-      - src/**
-      - test/**
-      - bindings/**
-      - binding.gyp
   pull_request:
-    paths:
-      - grammar.js
-      - src/**
-      - test/**
-      - bindings/**
-      - binding.gyp
+    branches: [master]
+  workflow_dispatch:
 
 concurrency:
   group: ${{github.workflow}}-${{github.ref}}
@@ -28,27 +18,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-14]
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up tree-sitter
         uses: tree-sitter/setup-action/cli@v2
       - name: Run tests
-        uses: tree-sitter/parser-test-action@v2
-        with:
-          test-rust: true
-          test-node: true
-          test-python: true
-          test-go: true
-          test-swift: true
+        uses: tree-sitter/parser-test-action@v3
       - name: Set up examples
         run: |-
           git clone https://github.com/apple-oss-distributions/objc4 examples/objc4 --single-branch --depth=1 --filter=blob:none
           git clone https://github.com/llvm-mirror/clang examples/clang --single-branch --depth=1 --filter=blob:none
           git clone https://github.com/HandBrake/HandBrake examples/HandBrake --single-branch --depth=1 --filter=blob:none
       - name: Parse examples
-        uses: tree-sitter/parse-action@v4
+        uses: tree-sitter/parse-action@v5
         with:
           files: |
             examples/**/*.m
@@ -232,3 +216,29 @@ jobs:
             !examples/objc4/test/taggedPointers.m
             !examples/objc4/test/unwind.m
             !examples/objc4/test/weakcopy.m
+
+  query:
+    name: Validate queries
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up repository
+        uses: actions/checkout@v7
+
+      - name: Set up inherited queries
+        uses: actions/checkout@v7
+        with:
+          repository: nvim-treesitter/nvim-treesitter
+          path: nvim-treesitter
+          sparse-checkout: runtime/queries/c
+
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v2
+
+      - name: Build parser
+        run: tree-sitter build
+
+      - name: Set up ts_query_ls
+        run: curl -fL https://github.com/ribru17/ts_query_ls/releases/latest/download/ts_query_ls-x86_64-unknown-linux-gnu.tar.gz | tar -xz
+
+      - name: Check queries
+        run: ./ts_query_ls check -f queries/

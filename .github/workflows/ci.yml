@@ -28,11 +28,27 @@ jobs:
         uses: tree-sitter/setup-action/cli@v2
       - name: Run tests
         uses: tree-sitter/parser-test-action@v3
-      - name: Set up examples
-        run: |-
-          git clone https://github.com/apple-oss-distributions/objc4 examples/objc4 --single-branch --depth=1 --filter=blob:none
-          git clone https://github.com/llvm-mirror/clang examples/clang --single-branch --depth=1 --filter=blob:none
-          git clone https://github.com/HandBrake/HandBrake examples/HandBrake --single-branch --depth=1 --filter=blob:none
+      - name: Set up examples (objc4)
+        uses: actions/checkout@v7
+        with:
+          repository: apple-oss-distributions/objc4
+          ref: 89543e2c0f67d38ca5211cea33f42c51500287d5
+          path: examples/objc4
+          filter: blob:none
+      - name: Set up examples (clang)
+        uses: actions/checkout@v7
+        with:
+          repository: llvm-mirror/clang
+          ref: aa231e4be75ac4759c236b755c57876f76e3cf05
+          path: examples/clang
+          filter: blob:none
+      - name: Set up examples (HandBrake)
+        uses: actions/checkout@v7
+        with:
+          repository: HandBrake/HandBrake
+          ref: 029d30fa77605699fc10e8d1d6aec06e2de3ceb3
+          path: examples/HandBrake
+          filter: blob:none
       - name: Parse examples
         uses: tree-sitter/parse-action@v5
         with:

@@ -8,10 +8,10 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-const C = require('tree-sitter-c/grammar');
+import C from 'tree-sitter-c/grammar.js';
 
 // Welcome to Hell
-module.exports = grammar(C, {
+export default grammar(C, {
   name: 'objc',
 
   extras: $ => [

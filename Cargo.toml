@@ -13,7 +13,7 @@ autoexamples = false
 
 build = "bindings/rust/build.rs"
 include = [
-  "LICENSE",
+  "/LICENSE",
   "bindings/rust/*",
   "./grammar.js",
   "queries/*",
@@ -31,4 +31,4 @@ tree-sitter-language = "0.1"
 cc = "1.2"
 
 [dev-dependencies]
-tree-sitter = "0.24"
+tree-sitter = "0.25"

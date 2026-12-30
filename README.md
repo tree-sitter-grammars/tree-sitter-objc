@@ -12,6 +12,13 @@
 [Objective C](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjectiveC/Introduction/introObjectiveC.html)
 grammar for [tree-sitter](https://tree-sitter.github.io)
 
+## Building
+
+The generated `parser.c` and the headers in `src/tree_sitter/` are not in the
+repository, only in the release archives and packages. Run
+`tree-sitter generate src/grammar.json` before building the parser or one of the
+bindings from a checkout.
+
 [ci]: https://img.shields.io/github/actions/workflow/status/tree-sitter-grammars/tree-sitter-objc/ci.yml?logo=github&label=CI
 [discord]: https://img.shields.io/discord/1063097320771698699?logo=discord&label=discord
 [matrix]: https://img.shields.io/matrix/tree-sitter-chat%3Amatrix.org?logo=matrix&label=matrix

@@ -29,6 +29,10 @@ dist/
 # Example dirs
 /examples/*/
 
+# Generated parser
+/src/parser.c
+/src/tree_sitter/
+
 # Grammar volatiles
 *.wasm
 *.obj
